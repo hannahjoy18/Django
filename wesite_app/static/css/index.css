@@ -1,0 +1,623 @@
+/* ============================================================
+   INDEX.CSS — EduTrack Dashboard
+   Clean & Academic + Modern | Full-Width Stacked Layout
+   Features: Sticky navbar, count badges, fade-in, row hovers
+   ============================================================ */
+
+   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+   /* ── Design Tokens ─────────────────────────────────────────── */
+   :root {
+     /* Core palette */
+     --green:          #1C8A43;
+     --green-dark:     #145F2E;
+     --green-mid:      #25B356;
+     --green-light:    #C8EDD6;
+     --green-pale:     #EAF6EE;
+     --green-blush:    #F4FBF6;
+     --green-glow:     rgba(28,138,67,.18);
+   
+     --slate:          #1E293B;
+     --slate-mid:      #334155;
+     --slate-light:    #64748B;
+   
+     --gold:           #B45309;
+     --gold-bg:        rgba(180,83,9,.07);
+   
+     --bg:             #F8FAFB;
+     --surface:        #FFFFFF;
+     --surface-2:      #F9FBFA;
+     --border:         #E2EBE6;
+     --border-mid:     #CBD8D2;
+   
+     --text:           #0F1F14;
+     --text-mid:       #2D5240;
+     --text-muted:     #607B6A;
+     --text-faint:     #9BB5A5;
+   
+     --red:            #DC2626;
+     --red-bg:         rgba(220,38,38,.07);
+     --red-border:     rgba(220,38,38,.17);
+   
+     --status-green:        #059669;
+     --status-green-bg:     rgba(5,150,105,.08);
+     --status-green-border: rgba(5,150,105,.20);
+   
+     /* Radii */
+     --r-2xl:  20px;
+     --r-xl:   14px;
+     --r-lg:   10px;
+     --r-md:   7px;
+     --r-sm:   5px;
+     --r-pill: 9999px;
+   
+     /* Shadows */
+     --shadow-card:   0 1px 3px rgba(15,31,20,.04),
+                      0 6px 16px rgba(15,31,20,.06),
+                      0 20px 48px rgba(15,31,20,.05);
+     --shadow-raise:  0 2px 6px rgba(15,31,20,.06),
+                      0 16px 40px rgba(15,31,20,.10),
+                      0 40px 72px rgba(15,31,20,.07);
+     --shadow-btn:    0 4px 14px rgba(28,138,67,.28);
+   
+     --ease: cubic-bezier(.4,0,.2,1);
+   }
+   
+   /* ── Reset ─────────────────────────────────────────────────── */
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   html { scroll-behavior: smooth; }
+   
+   /* ── Base ──────────────────────────────────────────────────── */
+   body {
+     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+     background: var(--bg);
+     color: var(--text);
+     min-height: 100vh;
+     padding-bottom: 80px;
+     -webkit-font-smoothing: antialiased;
+     overflow-x: hidden;
+   }
+   
+   /* Very subtle ambient wash */
+   body::before {
+     content: '';
+     position: fixed;
+     inset: 0;
+     background:
+       radial-gradient(ellipse 70% 40% at 15% 0%, rgba(28,138,67,.04) 0%, transparent 60%),
+       radial-gradient(ellipse 50% 50% at 90% 100%, rgba(37,179,86,.03) 0%, transparent 60%);
+     pointer-events: none;
+     z-index: 0;
+   }
+   
+   /* ── Sticky Top Bar ────────────────────────────────────────── */
+   .top-bar {
+     position: sticky;
+     top: 0;
+     z-index: 100;
+     background: rgba(255,255,255,.85);
+     backdrop-filter: blur(20px) saturate(180%);
+     -webkit-backdrop-filter: blur(20px) saturate(180%);
+     border-bottom: 1px solid var(--border);
+     box-shadow: 0 1px 0 rgba(15,31,20,.04), 0 2px 12px rgba(15,31,20,.05);
+   }
+   
+   .top-bar-inner {
+     max-width: 1280px;
+     margin: 0 auto;
+     padding: 0 36px;
+     height: 64px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+   }
+   
+   /* Brand */
+   .brand { display: flex; align-items: center; gap: 12px; }
+   
+   .brand-mark {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-btn);
+  }
+   
+   .brand-name {
+     font-size: .96rem;
+     font-weight: 800;
+     letter-spacing: -.035em;
+     color: var(--slate);
+   }
+   
+   .brand-name span {
+     color: var(--green);
+   }
+   
+   /* Online pill */
+   .meta-pill {
+     display: inline-flex;
+     align-items: center;
+     gap: 7px;
+     padding: 5px 14px;
+     background: var(--status-green-bg);
+     border: 1px solid var(--status-green-border);
+     border-radius: var(--r-pill);
+     font-size: .66rem;
+     font-weight: 700;
+     color: var(--status-green);
+     letter-spacing: .08em;
+     text-transform: uppercase;
+   }
+   
+   .meta-dot {
+     width: 6px; height: 6px;
+     background: var(--status-green);
+     border-radius: 50%;
+     animation: pulse 2.6s ease-in-out infinite;
+   }
+   
+   @keyframes pulse {
+     0%, 100% { opacity: 1;  transform: scale(1); }
+     50%       { opacity: .35; transform: scale(.65); }
+   }
+   
+   /* ── Toast notifications ────────────────────────────────────── */
+   .toast-zone {
+     position: relative;
+     z-index: 1;
+     max-width: 1280px;
+     margin: 22px auto 0;
+     padding: 0 36px;
+     display: flex;
+     flex-direction: column;
+     gap: 8px;
+   }
+   
+   .toast {
+     display: inline-flex;
+     align-items: center;
+     gap: 10px;
+     padding: 11px 18px;
+     background: var(--status-green-bg);
+     border: 1px solid var(--status-green-border);
+     border-radius: var(--r-lg);
+     font-size: .82rem;
+     font-weight: 500;
+     color: var(--status-green);
+     animation: toastIn .28s var(--ease) both;
+     width: fit-content;
+   }
+   
+   .toast-icon {
+     width: 20px; height: 20px;
+     background: var(--status-green);
+     color: #fff;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     flex-shrink: 0;
+   }
+   
+   @keyframes toastIn {
+     from { opacity: 0; transform: translateY(-6px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   /* ── Main — full-width stacked ──────────────────────────────── */
+   .main {
+     position: relative;
+     z-index: 1;
+     max-width: 1280px;
+     margin: 28px auto 0;
+     padding: 0 36px;
+     display: flex;
+     flex-direction: column;
+     gap: 24px;
+   }
+   
+   /* ── Panel ──────────────────────────────────────────────────── */
+   .panel {
+     background: var(--surface);
+     border: 1px solid var(--border);
+     border-radius: var(--r-2xl);
+     box-shadow: var(--shadow-card);
+     overflow: hidden;
+     animation: fadeUp .4s var(--ease) var(--delay, 0s) both;
+     transition: box-shadow .24s var(--ease);
+   }
+   
+   .panel:hover { box-shadow: var(--shadow-raise); }
+   
+   @keyframes fadeUp {
+     from { opacity: 0; transform: translateY(18px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   /* ── Panel Header ───────────────────────────────────────────── */
+   .panel-header {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 22px 28px;
+     background: linear-gradient(125deg, var(--green-dark) 0%, var(--green) 55%, var(--green-mid) 100%);
+     position: relative;
+     overflow: hidden;
+     border-bottom: 1px solid rgba(255,255,255,.07);
+   }
+   
+   /* Decorative glows */
+   .panel-header::before {
+     content: '';
+     position: absolute;
+     width: 260px; height: 260px;
+     border-radius: 50%;
+     background: radial-gradient(circle, rgba(255,255,255,.07) 0%, transparent 65%);
+     top: -110px; right: -70px;
+     pointer-events: none;
+   }
+   
+   .panel-header::after {
+     content: '';
+     position: absolute;
+     width: 100px; height: 100px;
+     border-radius: 50%;
+     background: radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 65%);
+     bottom: -36px; left: 80px;
+     pointer-events: none;
+   }
+   
+   .panel-title {
+     display: flex;
+     align-items: center;
+     gap: 16px;
+     position: relative;
+     z-index: 1;
+   }
+   
+   .panel-icon-wrap {
+     width: 44px; height: 44px;
+     background: rgba(255,255,255,.13);
+     border: 1px solid rgba(255,255,255,.18);
+     border-radius: var(--r-lg);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #fff;
+     flex-shrink: 0;
+   }
+   
+   .panel-label {
+     font-size: 1.05rem;
+     font-weight: 700;
+     color: #fff;
+     letter-spacing: -.02em;
+     line-height: 1.2;
+   }
+   
+   .panel-sub {
+     font-size: .69rem;
+     color: rgba(255,255,255,.55);
+     margin-top: 2px;
+   }
+   
+   /* ── Count badge (e.g. "12 Students") ───────────────────────── */
+   .count-badge {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     padding: 4px 12px;
+     background: rgba(255,255,255,.13);
+     border: 1px solid rgba(255,255,255,.2);
+     border-radius: var(--r-pill);
+     font-size: .72rem;
+     font-weight: 700;
+     color: rgba(255,255,255,.9);
+     letter-spacing: .02em;
+     position: relative;
+     z-index: 1;
+     margin-left: 10px;
+   }
+   
+   .count-badge-num {
+     font-size: .85rem;
+     font-weight: 800;
+     color: #fff;
+   }
+   
+   /* Right side of header: count badge + add button */
+   .panel-header-right {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     position: relative;
+     z-index: 1;
+   }
+   
+   /* ── Add button ─────────────────────────────────────────────── */
+   .add-btn {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     height: 36px;
+     padding: 0 18px;
+     background: rgba(255,255,255,.14);
+     color: #fff;
+     font-family: 'Plus Jakarta Sans', sans-serif;
+     font-size: .78rem;
+     font-weight: 700;
+     letter-spacing: .01em;
+     text-decoration: none;
+     border-radius: var(--r-pill);
+     border: 1px solid rgba(255,255,255,.28);
+     transition: background .16s var(--ease), border-color .16s var(--ease),
+                 box-shadow .16s var(--ease), transform .16s var(--ease);
+     white-space: nowrap;
+   }
+   
+   .add-btn:hover {
+     background: rgba(255,255,255,.26);
+     border-color: rgba(255,255,255,.55);
+     box-shadow: 0 4px 16px rgba(0,0,0,.1);
+     transform: translateY(-1px);
+   }
+   
+   /* ── Table ──────────────────────────────────────────────────── */
+   .table-wrap { overflow-x: auto; }
+   
+   table {
+     width: 100%;
+     border-collapse: collapse;
+     min-width: 600px;
+   }
+   
+   thead tr {
+     background: var(--green-blush);
+     border-bottom: 1.5px solid var(--border);
+   }
+   
+   th {
+     padding: 11px 22px;
+     text-align: left;
+     font-size: .61rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: .12em;
+     color: var(--text-faint);
+     white-space: nowrap;
+   }
+   
+   td {
+     padding: 14px 22px;
+     font-size: .855rem;
+     color: var(--text);
+     vertical-align: middle;
+     transition: background .11s var(--ease);
+   }
+   
+   tbody tr { border-bottom: 1px solid var(--border); }
+   tbody tr:last-child { border-bottom: none; }
+   
+   /* Row hover */
+   tbody tr:hover td { background: var(--green-pale); }
+   
+   /* ── Cell types ─────────────────────────────────────────────── */
+   .name-link {
+     color: var(--green-dark);
+     font-weight: 600;
+     text-decoration: none;
+     transition: color .13s;
+   }
+   
+   .name-link:hover {
+     color: var(--green-mid);
+     text-decoration: underline;
+     text-decoration-thickness: 1.5px;
+     text-underline-offset: 3px;
+   }
+   
+   .email-cell { color: var(--text-mid);   font-size: .81rem; }
+   .date-cell  { color: var(--text-muted); font-size: .79rem; }
+   .fee-cell   {
+     font-family: 'DM Mono', monospace;
+     font-size: .8rem;
+     font-weight: 600;
+     color: var(--gold);
+   }
+   
+   .mono {
+     font-family: 'DM Mono', monospace;
+     font-size: .78rem;
+     letter-spacing: -.01em;
+   }
+   
+   /* ── Status badge ───────────────────────────────────────────── */
+   .badge {
+     display: inline-flex;
+     align-items: center;
+     gap: 5px;
+     padding: 3px 10px;
+     border-radius: var(--r-pill);
+     font-size: .67rem;
+     font-weight: 700;
+     letter-spacing: .04em;
+     white-space: nowrap;
+   }
+   
+   .badge-dot {
+     width: 5px; height: 5px;
+     border-radius: 50%;
+     flex-shrink: 0;
+   }
+   
+   .badge--active {
+     background: var(--status-green-bg);
+     color: var(--status-green);
+     border: 1px solid var(--status-green-border);
+   }
+   
+   .badge--active .badge-dot {
+     background: var(--status-green);
+     animation: pulse 2.4s ease-in-out infinite;
+   }
+   
+   .badge--inactive {
+     background: #F3F3F3;
+     color: #A0A0A0;
+     border: 1px solid #E0E0E0;
+   }
+   
+   .badge--inactive .badge-dot { background: #C0C0C0; }
+   
+   /* ── Edit / Delete buttons ──────────────────────────────────── */
+   .action-cell {
+     display: flex;
+     align-items: center;
+     gap: 5px;
+   }
+   
+   .btn-edit,
+   .btn-delete {
+     display: inline-flex;
+     align-items: center;
+     gap: 4px;
+     padding: 5px 11px;
+     border-radius: var(--r-md);
+     font-size: .70rem;
+     font-weight: 600;
+     font-family: 'Plus Jakarta Sans', sans-serif;
+     text-decoration: none;
+     white-space: nowrap;
+     border: 1px solid transparent;
+     transition: all .14s var(--ease);
+   }
+   
+   .btn-edit {
+     background: var(--green-pale);
+     color: var(--green-dark);
+     border-color: var(--border-mid);
+   }
+   
+   .btn-edit:hover {
+     background: var(--green-light);
+     border-color: var(--green-mid);
+     box-shadow: 0 2px 8px var(--green-glow);
+     transform: translateY(-1px);
+   }
+   
+   .btn-delete {
+     background: var(--red-bg);
+     color: var(--red);
+     border-color: var(--red-border);
+   }
+   
+   .btn-delete:hover {
+     background: rgba(220,38,38,.13);
+     border-color: var(--red);
+     box-shadow: 0 2px 8px rgba(220,38,38,.15);
+     transform: translateY(-1px);
+   }
+   
+   .btn-edit:active,
+   .btn-delete:active { transform: translateY(0); }
+   
+   /* ── Course name + description cell ─────────────────────────── */
+   .courses-table { table-layout: fixed; }
+   
+   .course-name-cell {
+     display: flex;
+     flex-direction: column;
+     gap: 3px;
+   }
+   
+   .course-name {
+     font-weight: 600;
+     font-size: .855rem;
+     color: var(--text);
+     line-height: 1.35;
+   }
+   
+   .course-desc {
+     font-size: .72rem;
+     color: var(--text-muted);
+     line-height: 1.5;
+     display: -webkit-box;
+     -webkit-line-clamp: 2;
+     -webkit-box-orient: vertical;
+     overflow: hidden;
+   }
+   
+   .credit-chip {
+     display: inline-block;
+     padding: 2px 9px;
+     background: var(--green-pale);
+     border: 1px solid var(--green-light);
+     border-radius: var(--r-sm);
+     font-family: 'DM Mono', monospace;
+     font-size: .71rem;
+     font-weight: 500;
+     color: var(--green-dark);
+   }
+   
+   /* ── Empty state ────────────────────────────────────────────── */
+   .empty-row {
+     text-align: center;
+     padding: 56px 20px !important;
+   }
+   
+   .empty-state {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 10px;
+   }
+   
+   .empty-icon {
+     width: 52px; height: 52px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background: var(--green-blush);
+     border: 1px solid var(--border-mid);
+     border-radius: var(--r-lg);
+     color: var(--text-faint);
+   }
+   
+   .empty-state p {
+     font-size: .83rem;
+     color: var(--text-muted);
+     font-style: italic;
+   }
+   
+   .empty-cta {
+     font-size: .8rem;
+     font-weight: 600;
+     color: var(--green);
+     text-decoration: none;
+     transition: color .13s;
+   }
+   
+   .empty-cta:hover {
+     color: var(--green-dark);
+     text-decoration: underline;
+     text-underline-offset: 3px;
+   }
+   
+   /* ── Responsive ─────────────────────────────────────────────── */
+   @media (max-width: 768px) {
+     .top-bar-inner { padding: 0 16px; }
+     .toast-zone    { padding: 0 16px; margin-top: 16px; }
+     .main          { padding: 0 16px; margin-top: 20px; gap: 16px; }
+     th, td         { padding: 10px 14px; }
+     .panel-header  { padding: 16px 18px; }
+   }
+   
+   @media (max-width: 480px) {
+     .add-btn       { padding: 0 12px; font-size: .74rem; }
+     .count-badge   { display: none; }
+   }

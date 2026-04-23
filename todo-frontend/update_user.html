@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit User — Hannah's</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'auth.css' %}" />
+</head>
+<body>
+  <div class="page">
+    <div class="journal">
+
+      <div class="topbar">
+        <span class="topbar-brand">Hannah's</span>
+        <a href="/login/" class="topbar-link">back to list</a>
+      </div>
+
+      <div class="hero-rule"></div>
+      <h1 class="hero-name">Edit<br /><em>user.</em></h1>
+      <p class="hero-sub">update credentials below</p>
+
+      <form action="/handle-update-user/" method="post" class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ user.id }}" />
+
+        <div class="field">
+          <label class="field-label">Username</label>
+          <input class="field-input" type="text" name="newUsername" value="{{ user.username }}" required />
+        </div>
+
+        <div class="field">
+          <label class="field-label">
+            New Password
+            <span class="field-note">leave blank to keep current</span>
+          </label>
+          <input class="field-input" type="password" name="newPassword" placeholder="new password" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">Current Hashed Password</label>
+          <div class="hash-display">
+            <code>{{ user.password }}</code>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Save changes</button>
+          <a href="/login/" class="btn-text">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</body>
+</html>

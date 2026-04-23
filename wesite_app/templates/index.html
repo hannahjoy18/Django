@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students & Courses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+
+<!-- ── Sticky Top Bar ── -->
+<div class="top-bar">
+    <div class="top-bar-inner">
+        <div class="brand">
+            <div class="brand-mark">
+                <img src="{% static 'images/CCSE.jpg' %}" alt="CCSE Logo" width="28" height="28" style="object-fit: contain; display: block;">
+            </div>
+            <span class="brand-name">College of Computer Studies and Engineering</span>
+        </div>
+        <span class="meta-pill">
+            <span class="meta-dot"></span>
+            System Online
+        </span>
+    </div>
+</div>
+
+<!-- ── Toast messages ── -->
+{% if messages %}
+<div class="toast-zone">
+    {% for message in messages %}
+    <div class="toast">
+        <div class="toast-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <span>{{ message }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main class="main">
+
+    <!-- ── STUDENTS PANEL ── -->
+    <section class="panel" style="--delay: 0s">
+        <div class="panel-header">
+            <div class="panel-title">
+                <div class="panel-icon-wrap">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="panel-label">Students</h2>
+                    <p class="panel-sub">Enrolled learners</p>
+                </div>
+            </div>
+            <div class="panel-header-right">
+                <span class="count-badge">
+                    <span class="count-badge-num">{{ students.count }}</span> enrolled
+                </span>
+                <a href="{% url 'add_student' %}" class="add-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    Add Student
+                </a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>Enrolled</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><a href="{% url 'student_detail' student.id %}" class="name-link">{{ student.first_name }} {{ student.last_name }}</a></td>
+                        <td class="email-cell">{{ student.email }}</td>
+                        <td class="mono">{{ student.age }}</td>
+                        <td class="date-cell mono">{{ student.enrollment_date }}</td>
+                        <td>
+                            <span class="badge {% if student.is_active %}badge--active{% else %}badge--inactive{% endif %}">
+                                <span class="badge-dot"></span>
+                                {% if student.is_active %}Active{% else %}Inactive{% endif %}
+                            </span>
+                        </td>
+                        <td class="action-cell">
+                            <a href="{% url 'update_student' student.id %}" class="btn-edit">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Edit
+                            </a>
+                            <a href="{% url 'delete_student' student.id %}" class="btn-delete">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-row">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <p>No students enrolled yet</p>
+                                <a href="{% url 'add_student' %}" class="empty-cta">Add the first student →</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ── COURSES PANEL ── -->
+    <section class="panel" style="--delay: 0.12s">
+        <div class="panel-header">
+            <div class="panel-title">
+                <div class="panel-icon-wrap">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="panel-label">Courses</h2>
+                    <p class="panel-sub">Curriculum catalog</p>
+                </div>
+            </div>
+            <div class="panel-header-right">
+                <span class="count-badge">
+                    <span class="count-badge-num">{{ courses.count }}</span> courses
+                </span>
+                <a href="{% url 'add_course' %}" class="add-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    Add Course
+                </a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="courses-table">
+                <colgroup>
+                    <col style="width: 28%">
+                    <col style="width: 8%">
+                    <col style="width: 11%">
+                    <col style="width: 12%">
+                    <col style="width: 15%">
+                    <col style="width: 26%">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Credits</th>
+                        <th>Fee</th>
+                        <th>Start Date</th>
+                        <th>Instructor</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>
+                            <div class="course-name-cell">
+                                <span class="course-name">{{ course.course_name }}</span>
+                                {% if course.description %}
+                                <span class="course-desc" title="{{ course.description }}">{{ course.description }}</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td><span class="credit-chip">{{ course.credits }}</span></td>
+                        <td class="fee-cell">₱{{ course.fee }}</td>
+                        <td class="date-cell mono">{{ course.start_date }}</td>
+                        <td class="email-cell">{{ course.instructor }}</td>
+                        <td class="action-cell">
+                            <a href="{% url 'update_course' course.id %}" class="btn-edit">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Edit
+                            </a>
+                            <a href="{% url 'delete_course' course.id %}" class="btn-delete">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-row">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        <path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <p>No courses added yet</p>
+                                <a href="{% url 'add_course' %}" class="empty-cta">Create the first course →</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

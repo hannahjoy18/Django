@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Course — EduTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/add_student.css' %}">
+</head>
+<body>
+
+    <div class="back-bar">
+        <a href="{% url 'index' %}" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <main class="container">
+
+        <div class="page-header">
+            <div class="page-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <h1>Add New Course</h1>
+                <p class="page-subtitle">Fill in the details below to create a new course offering.</p>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-card">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="add_course">
+
+                <div class="form-grid">
+
+                    <div class="form-group form-group--full">
+                        <label for="course_name">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Course Name
+                        </label>
+                        <input type="text" id="course_name" name="course_name"
+                               placeholder="e.g. Bachelor of Science in Computer Science" required autofocus>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label for="description">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Description
+                        </label>
+                        <input type="text" id="description" name="description"
+                               placeholder="Brief description of the course" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="credits">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Credits
+                        </label>
+                        <input type="number" id="credits" name="credits"
+                               placeholder="e.g. 3" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fee">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Tuition Fee (₱)
+                        </label>
+                        <input type="number" id="fee" name="fee"
+                               step="0.01" placeholder="e.g. 5000.00" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start_date">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Start Date
+                        </label>
+                        <input type="date" id="start_date" name="start_date" required>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label for="instructor">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Instructor
+                        </label>
+                        <input type="text" id="instructor" name="instructor"
+                               placeholder="e.g. Prof. Maria Santos" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'index' %}" class="btn-cancel">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn-submit">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        Add Course
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+</body>
+</html>

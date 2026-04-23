@@ -1,0 +1,343 @@
+/* auth.css — editorial style matching the React todo UI */
+
+:root {
+    --bg:         #f5f0e8;
+    --paper:      #faf7f2;
+    --border:     #e0d9ce;
+    --border-mid: #cec5b8;
+    --stone:      #a89e92;
+    --ink:        #2e2a25;
+    --rose:       #b87c6e;
+    --rose-pale:  #e8cfc9;
+    --green:      #7a9e7e;
+    --red:        #b87c6e;
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  button { cursor: pointer; background: none; border: none; font-family: inherit; }
+  a      { text-decoration: none; color: inherit; }
+  
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  
+  /* ── Layout ── */
+  .page {
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+    min-height: 100vh;
+  }
+  
+  .journal {
+    width: 100%;
+    max-width: 720px;
+    padding: 64px 0 96px;
+  }
+  
+  /* ── Top bar ── */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  
+  .topbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  
+  .topbar-link {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+  .topbar-link:hover { color: var(--rose); }
+  
+  /* ── Hero ── */
+  .hero-rule {
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    margin-bottom: 16px;
+  }
+  
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 10vw, 80px);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  
+  .hero-name em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--stone);
+    margin-top: 8px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  
+  /* ── Alerts ── */
+  .alert {
+    font-size: 12px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-left: 2px solid var(--rose);
+    background: rgba(184, 124, 110, 0.07);
+    color: var(--rose);
+    letter-spacing: 0.02em;
+  }
+  
+  .alert--success {
+    border-left-color: var(--green);
+    background: rgba(122, 158, 126, 0.07);
+    color: var(--green);
+  }
+  
+  /* ── Form ── */
+  .auth-form {
+    border-left: 2px solid var(--rose-pale);
+    padding-left: 24px;
+    margin-bottom: 56px;
+    max-width: 420px;
+  }
+  
+  .field { margin-bottom: 24px; }
+  
+  .field-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  
+  .field-note {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 10px;
+    color: var(--border-mid);
+    margin-left: 6px;
+  }
+  
+  .field-input {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: 'Outfit', sans-serif;
+  }
+  .field-input::placeholder { color: var(--border-mid); }
+  .field-input:focus        { border-bottom-color: var(--rose); }
+  
+  /* Hashed password display box */
+  .hash-display {
+    margin-top: 6px;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  
+  .hash-display code {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--stone);
+    word-break: break-all;
+    line-height: 1.6;
+  }
+  
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 28px;
+  }
+  
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 28px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 1px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Outfit', sans-serif;
+  }
+  .btn-primary:hover { background: var(--rose); }
+  
+  .btn-text {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--stone);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s;
+  }
+  .btn-text:hover { color: var(--ink); }
+  
+  /* ── Section divider ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .divider-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    white-space: nowrap;
+  }
+  
+  /* ── Database table ── */
+  .db-section { margin-top: 0; }
+  
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  
+  .db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  
+  .db-table thead tr {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .db-table th {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stone);
+    font-weight: 500;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  
+  .th-note {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 9px;
+    color: var(--border-mid);
+  }
+  
+  .db-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+  .db-table tbody tr:last-child { border-bottom: none; }
+  .db-table tbody tr:hover      { background: rgba(232, 225, 215, 0.35); }
+  
+  .db-table td { padding: 12px 16px; vertical-align: middle; }
+  
+  .td-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--border-mid);
+    width: 28px;
+  }
+  
+  .td-username {
+    font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  
+  .td-hash { max-width: 360px; }
+  
+  /* The hash value */
+  .hash-value {
+    display: block;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: var(--stone);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 4px 8px;
+    word-break: break-all;
+    line-height: 1.5;
+  }
+  
+  .td-actions {
+    white-space: nowrap;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  
+  .tbl-btn {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+  }
+  .tbl-btn:hover         { color: var(--ink); border-color: var(--border-mid); }
+  .tbl-btn--del:hover    { color: var(--rose); border-color: var(--rose-pale); }
+  
+  /* ── Mobile ── */
+  @media (max-width: 480px) {
+    .journal    { padding: 40px 0 72px; }
+    .topbar     { margin-bottom: 32px; }
+    .hero-sub   { margin-bottom: 28px; }
+    .auth-form  { padding-left: 16px; }
+    .td-hash    { display: none; }    /* hide hash on small screens */
+  }

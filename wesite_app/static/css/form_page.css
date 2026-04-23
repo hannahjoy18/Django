@@ -1,0 +1,380 @@
+/* ============================================================
+   FORM_PAGE.CSS — Add & Update Pages (Student / Course)
+   EduTrack | Clean & Academic + Modern
+   Shared by: add_student, add_course, update_student, update_course
+   ============================================================ */
+
+   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+   /* ── Tokens ────────────────────────────────────────────────── */
+   :root {
+     --green:          #1C8A43;
+     --green-dark:     #145F2E;
+     --green-mid:      #25B356;
+     --green-light:    #C8EDD6;
+     --green-pale:     #EAF6EE;
+     --green-blush:    #F4FBF6;
+     --green-glow:     rgba(28,138,67,.15);
+   
+     --bg:             #F8FAFB;
+     --surface:        #FFFFFF;
+     --border:         #E2EBE6;
+     --border-mid:     #CBD8D2;
+   
+     --text:           #0F1F14;
+     --text-mid:       #2D5240;
+     --text-muted:     #607B6A;
+     --text-faint:     #9BB5A5;
+   
+     --red:            #DC2626;
+     --red-bg:         rgba(220,38,38,.07);
+     --red-border:     rgba(220,38,38,.18);
+   
+     --status-green:        #059669;
+     --status-green-bg:     rgba(5,150,105,.08);
+     --status-green-border: rgba(5,150,105,.20);
+   
+     --gold:           #B45309;
+   
+     --r-2xl:  20px;
+     --r-xl:   14px;
+     --r-lg:   10px;
+     --r-md:   7px;
+     --r-sm:   5px;
+     --r-pill: 9999px;
+   
+     --shadow-card:  0 1px 3px rgba(15,31,20,.04),
+                     0 6px 16px rgba(15,31,20,.06),
+                     0 20px 48px rgba(15,31,20,.05);
+     --shadow-raise: 0 2px 6px rgba(15,31,20,.06),
+                     0 16px 40px rgba(15,31,20,.10);
+     --shadow-btn:   0 4px 14px rgba(28,138,67,.28);
+   
+     --ease: cubic-bezier(.4,0,.2,1);
+   }
+   
+   /* ── Reset ─────────────────────────────────────────────────── */
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   html { scroll-behavior: smooth; }
+   
+   /* ── Base ──────────────────────────────────────────────────── */
+   body {
+     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+     background: var(--bg);
+     color: var(--text);
+     min-height: 100vh;
+     padding-bottom: 80px;
+     -webkit-font-smoothing: antialiased;
+   }
+   
+   /* Ambient wash */
+   body::before {
+     content: '';
+     position: fixed;
+     inset: 0;
+     background:
+       radial-gradient(ellipse 60% 40% at 10% 0%, rgba(28,138,67,.04) 0%, transparent 60%),
+       radial-gradient(ellipse 40% 50% at 90% 100%, rgba(37,179,86,.03) 0%, transparent 60%);
+     pointer-events: none;
+     z-index: 0;
+   }
+   
+   /* ── Back bar ───────────────────────────────────────────────── */
+   .back-bar {
+     position: relative;
+     z-index: 1;
+     max-width: 720px;
+     margin: 0 auto;
+     padding: 28px 24px 0;
+   }
+   
+   .back-link {
+     display: inline-flex;
+     align-items: center;
+     gap: 7px;
+     font-size: .83rem;
+     font-weight: 600;
+     color: var(--text-muted);
+     text-decoration: none;
+     padding: 7px 16px;
+     border-radius: var(--r-pill);
+     border: 1px solid var(--border);
+     background: var(--surface);
+     transition: color var(--ease), border-color var(--ease),
+                 box-shadow var(--ease), transform var(--ease);
+     transition-duration: .18s;
+   }
+   
+   .back-link:hover {
+     color: var(--green);
+     border-color: var(--green-light);
+     box-shadow: 0 0 0 3px var(--green-glow);
+     transform: translateX(-2px);
+   }
+   
+   /* ── Container ─────────────────────────────────────────────── */
+   .container {
+     position: relative;
+     z-index: 1;
+     max-width: 720px;
+     margin: 0 auto;
+     padding: 24px 24px 0;
+     display: flex;
+     flex-direction: column;
+     gap: 24px;
+   }
+   
+   /* ── Page header ────────────────────────────────────────────── */
+   .page-header {
+     display: flex;
+     align-items: center;
+     gap: 18px;
+     animation: fadeUp .32s var(--ease) both;
+   }
+   
+   .page-icon {
+     width: 58px; height: 58px;
+     border-radius: 16px;
+     background: linear-gradient(145deg, var(--green-dark), var(--green-mid));
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #fff;
+     flex-shrink: 0;
+     box-shadow: var(--shadow-btn);
+   }
+   
+   .page-header h1 {
+     font-size: 1.55rem;
+     font-weight: 800;
+     letter-spacing: -.03em;
+     color: var(--text);
+     line-height: 1.15;
+   }
+   
+   .page-subtitle {
+     font-size: .855rem;
+     color: var(--text-muted);
+     margin-top: 4px;
+   }
+   
+   .page-subtitle strong {
+     color: var(--green-dark);
+     font-weight: 600;
+   }
+   
+   /* ── Messages ───────────────────────────────────────────────── */
+   .messages-wrap {
+     display: flex;
+     flex-direction: column;
+     gap: 8px;
+     animation: fadeUp .28s var(--ease) both;
+   }
+   
+   .toast {
+     display: inline-flex;
+     align-items: center;
+     gap: 10px;
+     padding: 10px 16px;
+     border-radius: var(--r-lg);
+     font-size: .82rem;
+     font-weight: 500;
+     animation: toastIn .28s var(--ease) both;
+     width: fit-content;
+     background: var(--status-green-bg);
+     border: 1px solid var(--status-green-border);
+     color: var(--status-green);
+   }
+   
+   .toast--error {
+     background: var(--red-bg);
+     border-color: var(--red-border);
+     color: var(--red);
+   }
+   
+   .toast-icon {
+     width: 20px; height: 20px;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     flex-shrink: 0;
+     background: var(--status-green);
+     color: #fff;
+   }
+   
+   .toast--error .toast-icon { background: var(--red); }
+   
+   @keyframes toastIn {
+     from { opacity: 0; transform: translateY(-5px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   /* ── Form card ──────────────────────────────────────────────── */
+   .form-card {
+     background: var(--surface);
+     border: 1px solid var(--border);
+     border-radius: var(--r-2xl);
+     box-shadow: var(--shadow-card);
+     overflow: hidden;
+     animation: fadeUp .38s var(--ease) .05s both;
+     transition: box-shadow .22s var(--ease);
+   }
+   
+   .form-card:hover { box-shadow: var(--shadow-raise); }
+   
+   /* Green top stripe */
+   .form-card::before {
+     content: '';
+     display: block;
+     height: 4px;
+     background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+   }
+   
+   .form-card form { padding: 32px 36px; }
+   
+   /* ── Form grid ──────────────────────────────────────────────── */
+   .form-grid {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 20px;
+   }
+   
+   .form-group {
+     display: flex;
+     flex-direction: column;
+     gap: 7px;
+   }
+   
+   .form-group--full { grid-column: 1 / -1; }
+   
+   /* ── Labels ─────────────────────────────────────────────────── */
+   .form-group label {
+     font-size: .7rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: .09em;
+     color: var(--text-muted);
+   }
+   
+   /* ── Inputs & Textarea ──────────────────────────────────────── */
+   .form-group input[type="text"],
+   .form-group input[type="email"],
+   .form-group input[type="number"],
+   .form-group input[type="date"],
+   .form-group textarea {
+     width: 100%;
+     padding: 10px 14px;
+     border: 1.5px solid var(--border);
+     border-radius: var(--r-lg);
+     font-family: inherit;
+     font-size: .9rem;
+     color: var(--text);
+     background: var(--green-blush);
+     outline: none;
+     transition: border-color .18s var(--ease), box-shadow .18s var(--ease),
+                 background .18s var(--ease);
+     -webkit-appearance: none;
+   }
+   
+   .form-group input { height: 44px; }
+   
+   .form-group textarea {
+     resize: vertical;
+     min-height: 88px;
+     line-height: 1.6;
+   }
+   
+   .form-group input:focus,
+   .form-group textarea:focus {
+     border-color: var(--green);
+     background: #fff;
+     box-shadow: 0 0 0 3px var(--green-glow);
+   }
+   
+   .form-group input::placeholder,
+   .form-group textarea::placeholder {
+     color: var(--text-faint);
+     font-size: .86rem;
+   }
+   
+   /* ── Form actions ───────────────────────────────────────────── */
+   .form-actions {
+     display: flex;
+     align-items: center;
+     justify-content: flex-end;
+     gap: 12px;
+     margin-top: 28px;
+     padding-top: 22px;
+     border-top: 1px solid var(--border);
+   }
+   
+   .btn-cancel {
+     height: 42px;
+     padding: 0 22px;
+     border-radius: var(--r-lg);
+     border: 1.5px solid var(--border);
+     background: transparent;
+     color: var(--text-muted);
+     font-family: inherit;
+     font-size: .875rem;
+     font-weight: 600;
+     text-decoration: none;
+     display: inline-flex;
+     align-items: center;
+     transition: border-color .16s var(--ease), color .16s var(--ease),
+                 background .16s var(--ease);
+   }
+   
+   .btn-cancel:hover {
+     border-color: var(--border-mid);
+     color: var(--text);
+     background: var(--green-blush);
+   }
+   
+   .btn-submit {
+     height: 42px;
+     padding: 0 26px;
+     background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+     color: #fff;
+     font-family: inherit;
+     font-size: .875rem;
+     font-weight: 700;
+     letter-spacing: .01em;
+     border: none;
+     border-radius: var(--r-lg);
+     cursor: pointer;
+     display: inline-flex;
+     align-items: center;
+     gap: 8px;
+     box-shadow: var(--shadow-btn);
+     transition: transform .16s var(--ease), box-shadow .16s var(--ease),
+                 filter .16s var(--ease);
+   }
+   
+   .btn-submit:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(28,138,67,.38);
+     filter: brightness(1.07);
+   }
+   
+   .btn-submit:active { transform: translateY(0); }
+   
+   /* ── Animations ─────────────────────────────────────────────── */
+   @keyframes fadeUp {
+     from { opacity: 0; transform: translateY(14px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   /* ── Responsive ─────────────────────────────────────────────── */
+   @media (max-width: 600px) {
+     .back-bar, .container { padding-left: 16px; padding-right: 16px; }
+     .back-bar { padding-top: 18px; }
+     .page-icon { width: 48px; height: 48px; border-radius: 13px; }
+     .page-header h1 { font-size: 1.3rem; }
+     .form-card form { padding: 22px 18px; }
+     .form-grid { grid-template-columns: 1fr; }
+     .form-group--full { grid-column: auto; }
+     .form-actions { flex-direction: column-reverse; }
+     .btn-cancel, .btn-submit { width: 100%; justify-content: center; }
+   }

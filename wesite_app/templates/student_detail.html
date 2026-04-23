@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.first_name }} {{ student.last_name }} — Student Detail</title>
+    <link rel="stylesheet" href="{% static 'css/student_detail.css' %}">
+</head>
+<body>
+
+    <div class="back-bar">
+        <a href="{% url 'index' %}" class="back-link">
+            <span class="back-arrow">←</span> Back to Dashboard
+        </a>
+    </div>
+
+    <main class="container">
+
+        <div class="profile-card">
+            <div class="avatar">
+                {{ student.first_name|first }}{{ student.last_name|first }}
+            </div>
+            <div class="profile-info">
+                <h1>{{ student.first_name }} {{ student.last_name }}</h1>
+                <span class="badge {% if student.is_active %}badge--active{% else %}badge--inactive{% endif %}">
+                    {% if student.is_active %}● Active{% else %}○ Inactive{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-card">
+                <span class="detail-icon">✉</span>
+                <div>
+                    <p class="detail-label">Email Address</p>
+                    <p class="detail-value">{{ student.email }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-icon">🎂</span>
+                <div>
+                    <p class="detail-label">Age</p>
+                    <p class="detail-value">{{ student.age }} years old</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-icon">📅</span>
+                <div>
+                    <p class="detail-label">Enrollment Date</p>
+                    <p class="detail-value">{{ student.enrollment_date }}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <span class="detail-icon">⚡</span>
+                <div>
+                    <p class="detail-label">Status</p>
+                    <p class="detail-value">{{ student.is_active|yesno:"Active,Inactive" }}</p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
